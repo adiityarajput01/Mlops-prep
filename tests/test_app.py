@@ -1,10 +1,10 @@
 import unittest
-import json
+impiort json
 from app import app
 
 class FlaskTest(unittest.TestCase):
 
-    def setup(self):
+    def setUp(self):
 
         self.client = app.test_client()
         self.client.testing = True
