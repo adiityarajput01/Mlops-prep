@@ -14,7 +14,7 @@ class FlaskTest(unittest.TestCase):
 
         response = self.client.post(
                 '/predict',
-                data=json.dump(payload),
+                data=json.dumps(payload),
                 content_type='application/json'
             )
 
