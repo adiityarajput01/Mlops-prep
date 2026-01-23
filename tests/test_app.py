@@ -1,6 +1,6 @@
 import unittest
 import json
-import app import app
+from app import app
 
 class FlaskTest(unittest.TestCase):
 
