@@ -4,6 +4,7 @@ import numpy as np
 import logging
 import datetime
 import os
+import time
 
 LOG_DIR = "logs"
 LOG_FILE = os.path.join(LOG_DIR, "api.log")
@@ -35,13 +36,15 @@ except Exception as e:
 def predict():
     if model is None:
         return jsonify({"error": "Model not available"}), 503
+        start_time = time.time()
     try:
         data = request.get_json()
         logger.info(f"Incoming request data: {data}")
         features = np.array(data["features"]).reshape(1, -1)
         prediction = model.predict(features)
+        duration = time.time - start_time
         logger.info(f"Prediction: {prediction.tolist()} for input: {data}")
-        return jsonify({"prediction": prediction.tolist()}), 200
+        return jsonify({"prediction": prediction.tolist(),"latency": duration}), 200
     except KeyError:
         logger.warning("Invalid input: 'features' key missing")
         return jsonify({"error": "Missing 'features' key in JSON"}), 400
@@ -70,6 +73,7 @@ def health_check():
 
 if __name__ == "__main__":
     app.run(host='0.0.0.0', port=5000)
+
 
 
 
