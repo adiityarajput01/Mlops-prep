@@ -2,13 +2,18 @@ from flask import Flask, request, jsonify
 import joblib
 import numpy as np
 import logging
-import datetime 
+import datetime
+import os
+
+LOG_DIR = "logs"
+LOG_FILE = os.path.join(LOG_DIR, "api.log")
+
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
 
 formatter = logging.Formatter('%(levelname)s:%(asctime)s:%(name)s:%(message)s')
 
-file_handler = logging.FileHandler('api.log')
+file_handler = logging.FileHandler(LOG_FILE)
 file_handler.setFormatter(formatter)
 
 streamhandler = logging.StreamHandler()
@@ -65,6 +70,7 @@ def health_check():
 
 if __name__ == "__main__":
     app.run(host='0.0.0.0', port=5000)
+
 
 
 
