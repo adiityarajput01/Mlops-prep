@@ -29,10 +29,24 @@ jobs:
       - name: Build Docker image
         run: docker build -t ml-api .
         
+      - uses: actions/checkout@v4
+      - name: Upload Model as Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: trained-model
+          path: model.pkl
+        
  deploy:
    needs: build
    runs-on: ubuntu-latest
    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Download Model Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: trained-model
+          
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
