@@ -3,7 +3,7 @@ name: ML API CI/CD
 on: [push]
 
 jobs:
-  build-and-test:
+ test:
     runs-on: ubuntu-latest
 
     steps:
@@ -16,15 +16,23 @@ jobs:
          python-version: '3.11'
 
       - name: Install dependencies
-        run: |
-          pip install flask scikit-learn joblib numpy
+        run: pip install -r requirements.txt
 
       - name: Run unit tests
         run: python -m unittest discover -s tests
-
+        
+ build:
+   needs: test
+   runs-on: ubuntu-latest
+   steps:
+      - uses: actions/checkout@v4
       - name: Build Docker image
         run: docker build -t ml-api .
-
+        
+ deploy:
+   needs: build
+   runs-on: ubuntu-latest
+   steps:
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
