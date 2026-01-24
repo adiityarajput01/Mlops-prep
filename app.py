@@ -36,7 +36,7 @@ except Exception as e:
 def predict():
     if model is None:
         return jsonify({"error": "Model not available"}), 503
-        start_time = time.time()
+    start_time = time.time()
     try:
         data = request.get_json()
         logger.info(f"Incoming request data: {data}")
@@ -73,6 +73,7 @@ def health_check():
 
 if __name__ == "__main__":
     app.run(host='0.0.0.0', port=5000)
+
 
 
 
