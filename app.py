@@ -10,7 +10,7 @@ formatter = logging.Formatter('%(levelname)s:%(asctime)s:%(name)s:%(message)s')
 
 file_handler = logging.FileHandler('api.log')
 file_handler.setLevel(logging.ERROR)
-file_handler.setFormatter()
+file_handler.setFormatter(formatter)
 
 model = joblib.load("model.pkl")
 app = Flask(__name__)
@@ -29,6 +29,7 @@ def predict():
 
 if __name__ == "__main__":
     app.run(host='0.0.0.0', port=5000)
+
 
 
 
