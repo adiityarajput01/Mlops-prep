@@ -43,7 +43,7 @@ def predict():
         features = np.array(data["features"]).reshape(1, -1)
         prediction = model.predict(features)
         duration = time.time - start_time
-        logger.info(f"Prediction: {prediction.tolist()} for input: {data}")
+        logger.info(f"Prediction: {prediction.tolist()} for input: {data} | Duration: {duration:.4f}s")
         return jsonify({"prediction": prediction.tolist(),"latency": duration}), 200
     except KeyError:
         logger.warning("Invalid input: 'features' key missing")
@@ -73,6 +73,7 @@ def health_check():
 
 if __name__ == "__main__":
     app.run(host='0.0.0.0', port=5000)
+
 
 
 
