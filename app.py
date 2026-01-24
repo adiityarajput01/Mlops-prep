@@ -12,25 +12,42 @@ formatter = logging.Formatter('%(levelname)s:%(asctime)s:%(name)s:%(message)s')
 file_handler = logging.FileHandler('api.log')
 file_handler.setFormatter(formatter)
 
-logger.addHandler(file_handler)
+streamhandler = logging.StreamHandler()
+streamhandler.setFormatter(formatter)
 
-model = joblib.load("model.pkl")
+logger.addHandler(file_handler)
+logger.addHandler(streamhandler)
+
+
 app = Flask(__name__)
+try:
+    model = joblib.load("model.pkl")
+    logger.info("Model loaded successfully.")
+except Exception as e:
+    logger.error(f"Failed to load model: {e}")
+    model = None
 
 @app.route("/predict", methods=["POST"])
 def predict():
+    if model is None:
+        return jsonify({"error": "Model not available"}), 503
     try:
         data = request.get_json()
+        logger.info(f"Incoming request data: {data}")
         features = np.array(data["features"]).reshape(1, -1)
         prediction = model.predict(features)
         logger.info(f"Prediction: {prediction.tolist()} for input: {data}")
-        return jsonify({"prediction": prediction.tolist()})
+        return jsonify({"prediction": prediction.tolist()}), 200
+    except KeyError:
+        logger.warning("Invalid input: 'features' key missing")
+        return jsonify({"error": "Missing 'features' key in JSON"}), 400
     except Exception as e:
         logger.error(f"Prediction error: {e}")
         return jsonify({"error": str(e)}), 500
 
 if __name__ == "__main__":
     app.run(host='0.0.0.0', port=5000)
+
 
 
 
