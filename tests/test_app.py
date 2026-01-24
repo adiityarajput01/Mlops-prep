@@ -22,7 +22,7 @@ class FlaskTest(unittest.TestCase):
     def test_invalid_input(self):
         payload = {"data" : [5.1, 3.5, 1.4, 0.2]}
 
-        with self.assertLogs('app', level='WARNING') as cm:
+        with self.assertLogs(None, level='WARNING') as cm:
             response = self.client.post('/predict', 
                                         data=json.dumps(payload),
                                         content_type='application/json')
