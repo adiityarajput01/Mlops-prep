@@ -1,4 +1,4 @@
-#### Iris ML API: Production-Ready MLOps Pipeline
+# Iris ML API: Production-Ready MLOps Pipeline
 
 A robust, containerized Machine Learning API designed with Observability and Automation at its core. This project demonstrates a full MLOps lifecycle: from training an Iris classifier to deploying a scalable Flask API via Docker and GitHub Actions.
 
@@ -20,24 +20,24 @@ Cloud Monitoring: AWS CloudWatch (Log streaming & Alarms)
 Option 1: Using Docker (Recommended)
 This is the fastest way to run the API without installing dependencies locally.
 bash
-# 1. Build the image
+### 1. Build the image
 docker build -t ml-api .
 
-# 2. Run the container with a bind-mount for logs
+### 2. Run the container with a bind-mount for logs
 docker run -p 5000:5000 -v $(pwd)/logs:/app/logs ml-api
 
 Option 2: Without Docker
 bash
-# 1. Install dependencies
+### 1. Install dependencies
 pip install -r requirements.txt
 
-# 2. Run the app
+### 2. Run the app
 python app.py
 
 ## Testing
 The project uses the unittest framework to ensure high code quality.
 bash
-# Run all tests
+### Run all tests
 python -m unittest discover tests
 The test suite includes Positive Tests (valid predictions) and Negative Tests (handling missing JSON keys).
 
