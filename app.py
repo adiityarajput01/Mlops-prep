@@ -1,6 +1,7 @@
 from flask import Flask, request, jsonify
 import joblib
 import numpy as np
+import logging
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
@@ -28,5 +29,6 @@ def predict():
 
 if __name__ == "__main__":
     app.run(host='0.0.0.0', port=5000)
+
 
 
