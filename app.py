@@ -2,6 +2,7 @@ from flask import Flask, request, jsonify
 import joblib
 import numpy as np
 import logging
+import datetime
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
@@ -10,6 +11,8 @@ formatter = logging.Formatter('%(levelname)s:%(asctime)s:%(name)s:%(message)s')
 
 file_handler = logging.FileHandler('api.log')
 file_handler.setFormatter(formatter)
+
+logger.addHandler(file_handler)
 
 model = joblib.load("model.pkl")
 app = Flask(__name__)
@@ -28,6 +31,7 @@ def predict():
 
 if __name__ == "__main__":
     app.run(host='0.0.0.0', port=5000)
+
 
 
 
