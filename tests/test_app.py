@@ -30,7 +30,7 @@ class FlaskTest(unittest.TestCase):
             
             data = json.loads(response.data)
             self.assertIn(data["error"], "Missing 'features' key in JSON")
-            self.assertIn("WARNING:app:Invalid input: 'features' key missing", cm.output)
+            self.assertIn("WARNING:root:Invalid input: 'features' key missing", cm.output)
 
 
     if __name__ == '__main__':
